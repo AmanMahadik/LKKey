@@ -60,7 +60,8 @@ export default function SettingsPage() {
         headers: { 'x-admin-secret': adminSecret }
       });
       if (!res.ok) {
-        setError('Unauthorized admin secret or unhealthy backend status.');
+        const errData = await res.json().catch(() => null);
+        setError(errData?.error || 'Unauthorized admin secret or unhealthy backend status.');
         setHealth(null);
         return;
       }
